@@ -12,7 +12,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useEffect } from 'react'
 
 
-export const backend_url = import.meta.env.VITE_BACKEND_URL;
+export const backend_url = (import.meta.env.VITE_BACKEND_URL || '').replace(/\/+$/, '');
 export const currency = 'Rs ';
 
 const App = () => {
