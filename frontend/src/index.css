@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Prata&display=swap');
+
+@import "tailwindcss";
+
+a.active hr {
+  display: block;
+}  
+
+*{
+  font-family: Outfit;
+}
+
+.prata-regular {
+  font-family: "Prata", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  a.active {
+    background-color: #111;        /* softer than pure black */
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@keyframes fadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cartBounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-3px) scale(1.08);
+  }
+  70% {
+    transform: translateY(0) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cart-bounce {
+  animation: cartBounce 0.45s ease-out;
+}
+
+
+
+@layer components {
+  /* Add-to-cart button interaction animation (no React changes needed) */
+  button.mt-6.bg-black.text-white.px-10.py-3.text-sm.font-medium.rounded-md {
+    @apply relative overflow-hidden transition-transform duration-200 ease-out shadow-md;
+  }
+
+  button.mt-6.bg-black.text-white.px-10.py-3.text-sm.font-medium.rounded-md:active {
+    @apply scale-95 shadow-xl;
+  }
+
+  /* Subtle pulse highlight on quick click */
+  button.mt-6.bg-black.text-white.px-10.py-3.text-sm.font-medium.rounded-md::after {
+    content: "";
+    @apply absolute inset-0 rounded-md opacity-0 pointer-events-none;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.28), transparent 60%);
+    transition: opacity 220ms ease-out;
+  }
+
+  button.mt-6.bg-black.text-white.px-10.py-3.text-sm.font-medium.rounded-md:active::after {
+    opacity: 1;
+  }
+
+  /* Success ripple after item added (on click/focus) */
+  button.mt-6.bg-black.text-white.px-10.py-3.text-sm.font-medium.rounded-md:focus-visible::before {
+    content: "";
+    @apply absolute inset-0 rounded-md pointer-events-none;
+    box-shadow: 0 0 0 0 rgba(34,197,94,0.45);
+    animation: addToCartSuccess 0.6s ease-out;
+  }
+
+  /* Cart icon hover/click animation (pure CSS) */
+  a.relative > img.w-6.min-w-5.cursor-pointer {
+    @apply transition-transform duration-200 ease-out;
+  }
+
+
+}
+
+
