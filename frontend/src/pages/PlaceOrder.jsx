@@ -3,14 +3,13 @@ import Title from '../components/Title'
 import CartTotal from '../components/CartTotal'
 import { assets } from '../assets/assets'
 import { ShopContext } from '../context/ShopContext'
-import { data } from 'react-router-dom'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 
 const PlaceOrder = () => {
 
 	const [methode, setMethode] = useState('cod');
-	const { navigate, backend_url, token, cartItems, setCartItems, getCartAmount, delivery_fee, products } = useContext(ShopContext);
+		const { navigate, backend_url, token, setToken, cartItems, setCartItems, getCartAmount, delivery_fee, products } = useContext(ShopContext);
 	const [formData, setFormData] = useState({
 		firstName: '',
 		lastName: '',
@@ -33,6 +32,12 @@ const PlaceOrder = () => {
 
 	const onSubmitHandler = async (e) => {
 		e.preventDefault();
+
+		if (!token) {
+			toast.error('Please login to place your order');
+			navigate('/login');
+			return;
+		}
 
 		try {
 			let orderItems = [];
@@ -89,7 +94,16 @@ const PlaceOrder = () => {
 
 		} catch (error) {
 			console.log(error);
-			toast.error(error.message);
+			if (error?.response?.status === 401) {
+				try { localStorage.removeItem('token'); } catch {}
+				setToken('');
+				setCartItems({});
+				navigate('/login');
+				toast.error('Session expired. Please login again.');
+				return;
+			}
+			const message = error?.response?.data?.message || error.message;
+			toast.error(message);
 		}
 	}
 

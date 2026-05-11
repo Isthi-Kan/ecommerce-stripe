@@ -2,10 +2,15 @@ import jwt from 'jsonwebtoken';
 
 const authUser = (req, res, next) => {
 
-    const { token } = req.headers;
+    const headerToken = req.headers?.token;
+    const authHeader = req.headers?.authorization;
+    const bearerToken = typeof authHeader === 'string' && authHeader.toLowerCase().startsWith('bearer ')
+        ? authHeader.slice(7).trim()
+        : null;
+    const token = bearerToken || headerToken;
 
     if (!token) {
-        return res.status(401).json({ success: false, message: 'Unauthorized Login Again' });
+        return res.status(401).json({ success: false, message: 'Unauthorized. Login again.' });
     }
 
     try {

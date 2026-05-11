@@ -25,7 +25,13 @@ const ShopContextProvider = (props) => {
     });
     const [cartEventCount, setCartEventCount] = useState(0);
     const [products, setProducts] = useState([]);
-    const [token, setToken] = useState('');
+    const [token, setToken] = useState(() => {
+        try {
+            return localStorage.getItem('token') || '';
+        } catch {
+            return '';
+        }
+    });
     const navigate = useNavigate();
 
     const addToCart = async (itemId, size) => {
@@ -164,12 +170,7 @@ const ShopContextProvider = (props) => {
         getProductsData();
     }, []);
 
-    useEffect(() => {
-        const savedToken = localStorage.getItem('token');
-        if (!token && savedToken) {
-            setToken(savedToken);
-        }
-    }, []);
+    // token is initialized from localStorage in state initializer
 
     useEffect(() => {
         if (token) {
