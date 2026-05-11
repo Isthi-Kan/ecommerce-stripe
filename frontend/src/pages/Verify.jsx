@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 
-const verify = () => {
+const Verify = () => {
 
     const { navigate, token, setCartItems } = useContext(ShopContext);
     const [ searchParams, setSearchParams ] = useSearchParams();
@@ -47,4 +47,4 @@ const verify = () => {
   )
 }
 
-export default verify
+export default Verify
