@@ -16,8 +16,6 @@
 | Service | URL |
 |--------|-----|
 | 🛍️ Customer Frontend | [ecommerce-stripe-crjo.vercel.app](https://ecommerce-stripe-crjo.vercel.app/) |
-| 🛠️ Admin Dashboard | [ecommerce-stripe-v4x8.vercel.app](https://ecommerce-stripe-v4x8.vercel.app/) |
-| ⚙️ Backend API | [ecommerce-stripe-sigma.vercel.app](https://ecommerce-stripe-sigma.vercel.app/) |
 
 ---
 
